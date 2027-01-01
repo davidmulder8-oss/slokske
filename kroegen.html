@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slokske Kroegen en stadstocht</title>
+<meta name="description" content="Vind een Slokske Kroeg bij jou in de buurt en loop de stadstocht: in elke kroeg speel je een ander spel.">
+<meta name="theme-color" content="#1d120a">
+<!-- Staan er kroegen op? Haal deze regel weg en zet de pagina in sitemap.xml -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon-48.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze:wght@600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/kroegen.css?v=1">
+</head>
+<body>
+<a class="sla" href="#inhoud">Naar de inhoud</a>
+<header class="lichtkop"><div class="balk binnen">
+    <a class="merk" href="/"><img src="logo.webp?v=4" alt="" width="700" height="630"><span>Slokske</span></a>
+    <a class="app" href="/">Naar het spel</a>
+  </div></header>
+<main id="inhoud"><section><div class="binnen">
+  <div class="kopje"><h1 class="h2">In elke kroeg een ander spel</h1><p>Trek met je groep de stad in en loop van kroeg naar kroeg. Bij elke stop spelen jullie een spel en verdienen jullie een stempel.</p></div>
+  <div class="leeg" id="leeg">
+    <div><h2 class="h3">Zo werkt de stadstocht</h2>
+      <ol><li>Kies een stad en open de looproute in Google Maps.</li><li>Speel in elke kroeg het spel dat bij die kroeg hoort.</li><li>Pak je stempel en loop door naar de volgende kroeg.</li></ol></div>
+    <div class="oproep"><h2 class="h3">Heb je een kroeg?</h2><p>Er doen nog geen kroegen mee, dus jij kunt de eerste zijn. Bij vier kroegen in jouw stad maken we er een tocht van.</p><a class="knop licht hertogen" href="https://speelhertogen.nl/#aanvraag">Meld je kroeg aan</a></div>
+  </div>
+  <div class="steden" id="steden" hidden role="group" aria-label="Kies een stad"></div>
+  <div class="tocht" id="tocht" hidden><div class="plattegrond" id="plattegrond"></div><div><div class="stand"><h2 class="h3" id="stad"></h2><span id="stand" aria-live="polite"></span></div><ol id="stops"></ol>
+    <div class="knoppen"><a class="knop" id="route" target="_blank" rel="noopener">Open de route in Google Maps</a><button class="knop stil" id="opnieuw" type="button">Stempels wissen</button></div>
+    <p class="gast">Slokske is voor 18 jaar en ouder. Drink met mate, neem tussendoor water en laat de auto staan.</p></div></div>
+</div></section></main>
+<footer><div class="binnen"><p>Slokske is voor 18 jaar en ouder. Drink met mate.</p><a class="hertogen" href="https://speelhertogen.nl/">Voor ondernemers</a><a href="privacy.html">Privacy</a></div></footer>
+<script src="js/kroegen.js?v=1"></script>
+</body>
+</html>

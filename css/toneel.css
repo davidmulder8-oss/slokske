@@ -1,0 +1,172 @@
+/* ================= Toneel: elk spel in zijn eigen schilderij, op de tafel van Bussen =================
+   Alles hangt aan body.tn. De tafel, de kaarsen en de gesleten kaarten komen uit bus.css (body.bz) */
+#bzbg .tndoek{position:absolute;left:-5%;right:-5%;top:52px;height:50vh;background:center 30%/cover no-repeat;filter:brightness(.95) saturate(1.06);-webkit-mask:linear-gradient(#000 56%,transparent);mask:linear-gradient(#000 56%,transparent);transform-origin:50% 30%;animation:tnadem 34s ease-in-out infinite alternate}
+@keyframes tnadem{from{transform:scale(1.01)}to{transform:scale(1.09)}}
+body.tn #bzbg:before{background:radial-gradient(110% 50% at 22% 6%,rgba(255,206,140,.2),transparent 70%),linear-gradient(rgba(16,8,5,.5) 58px,rgba(16,8,5,.06) 150px,rgba(16,8,5,.16) 26%,rgba(16,8,5,.62) 46%,rgba(16,8,5,.82));z-index:1}
+#bzbg .kaars,#bzbg .vonk{z-index:2}
+.tn-vals .tndoek{background-position:38% 0!important}.tn-dow .tndoek{background-position:74% 20%!important}.tn-kist .tndoek{background-position:50% 12%!important}
+.tn-hof .tndoek{background-position:62% 0!important}.tn-classic .tndoek{background-position:50% 14%!important}.tn-boer .tndoek{background-position:78% 0!important}
+.tn-kroeg .tndoek{background-position:46% 0!important}.tn-br .tndoek{background-position:50% 2%!important}.tn-vier .tndoek{background-position:40% 0!important}
+.tn-snap .tndoek{background-position:50% 10%!important}.tn-hs .tndoek{background-position:60% 58%!important}.tn-wof .tndoek{background-position:40% 42%!important}
+.tn-ub .tndoek{background-position:30% 40%!important}.tn-kb .tndoek{background-position:70% 0!important}.tn-veil .tndoek{background-position:24% 0!important}
+.tn-rt .tndoek{background-position:50% 0!important}.tn-xq .tndoek{background-size:auto 165%!important;background-position:42% 92%!important}.tn-rad .tndoek{background-position:50% 50%!important}
+/* Kerstquiz: sneeuw in plaats van vonken */
+.tn-xq #bzbg .vonk{bottom:auto;top:-10px;width:6px;height:6px;background:#fff;filter:blur(.8px);animation-name:tnsneeuw}
+@keyframes tnsneeuw{0%{opacity:0;transform:translate(0,0)}8%{opacity:.95}80%{opacity:.75}100%{opacity:0;transform:translate(var(--x),104vh)}}
+
+/* opening */
+.tnfilm{overflow:hidden;background:#120805;animation:tnweg 2.1s linear both}
+@keyframes tnweg{0%,82%{opacity:1}100%{opacity:0}}
+.tnf-b{position:absolute;inset:-4%;background:center 35%/cover no-repeat;animation:tnzoom 2.1s cubic-bezier(.2,.6,.3,1) both}
+@keyframes tnzoom{0%{transform:scale(1.35);filter:brightness(.3)}30%{filter:brightness(1)}100%{transform:scale(1.04)}}
+.tnf-l,.tnf-r{position:absolute;top:0;bottom:0;width:51%;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 12% 20%,rgba(0,0,0,.4) 32%,transparent 44% 52%,rgba(0,0,0,.4) 66%,transparent 78% 86%,rgba(0,0,0,.45)),url(../img/bus/linnen.webp?v=1) center/300px,#8f1a2c;background-blend-mode:multiply;box-shadow:0 0 40px rgba(12,5,2,.9);animation:tnl .95s .1s cubic-bezier(.7,0,.25,1) both}
+.tnf-l{left:0}.tnf-r{right:0;animation-name:tnr}
+.tnf-l:after,.tnf-r:after{content:"";position:absolute;top:0;bottom:0;width:9px;background:linear-gradient(90deg,#7a531c,#f0cb7a,#8d6224)}
+.tnf-l:after{right:0}.tnf-r:after{left:0}
+@keyframes tnl{to{transform:translateX(-104%)}}@keyframes tnr{to{transform:translateX(104%)}}
+.tnf-t{position:absolute;left:0;right:0;bottom:0;padding:120px 22px calc(74px + env(safe-area-inset-bottom));text-align:center;background:linear-gradient(transparent,rgba(16,8,5,.92) 55%);animation:tnt .6s .4s cubic-bezier(.2,.9,.3,1) both}
+@keyframes tnt{from{opacity:0;transform:translateY(26px)}}
+.tnf-t b{display:block;font:800 clamp(38px,13.4vw,72px)/.95 "Grenze",serif!important;overflow-wrap:anywhere;color:#fff3dc;text-shadow:0 2px 0 #120805,0 6px 22px rgba(0,0,0,.8)}
+.tnf-t small{display:block;margin-top:12px;font:600 14.5px/1.4 Figtree,sans-serif;color:#e9d5b0}
+
+/* ruimte voor het schilderij */
+body.tn #app .rhead{margin-top:var(--tnr,0px);transition:margin-top .35s ease}
+body.tn #app :is(.sub,.hint,.count,.pre,.note){color:#efe2cc!important;text-shadow:0 1px 3px #120805,0 0 10px rgba(16,8,5,.7)}
+body.tn #app .pill{background:rgba(22,11,7,.74)!important}
+body.tn #app .tnum{text-shadow:0 1px 4px #120805}
+
+/* ---------- papier: alles wat je leest ligt als een vel op tafel ---------- */
+body.tn #app :is(.q,.dare,.wofq,.bars,.erow,.hgift,.vcard,.vrij,.hofridder,.hofbar,.hclaim,.kr-regels li,.kr-geheim,.kr-blik,.kr-bord.sm,.kr-betlist,.qopts button,.numgrid button,.pbtn,.givebtn,.btn.ghost,.vbtn,.snapwords>div,.bmini,.hsres,.hsit,.npc,.bdt,.word,.fact,.hint-c,.award,.kblog,.wordgrid>*,.rtwords>*,.xqopts button,.dowcard,.bdpl,.bdact,.rps button,.rpsrev div,.empty,.dc-heat,.split,.bdev,.hskies .btn,.bdlog,.bdcell){--txt:#2e2012;--mute:#6a5640;--line:rgba(58,42,24,.3);--card:#f7ead0;color:#2e2012!important;background-color:#f7ead0!important;background-image:url(../img/bus/linnen.webp?v=1)!important;background-size:300px!important;background-blend-mode:multiply!important;border-color:transparent!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 26px rgba(150,100,40,.18),1px 2px 2px rgba(12,5,2,.5),6px 13px 20px rgba(12,5,2,.42)!important;text-shadow:none!important}
+body.tn #app :is(.q,.dare,.wofq,.bars,.erow,.hgift,.vcard,.vrij,.hofridder,.kr-regels li,.kr-geheim,.kr-blik,.kr-bord.sm,.snapwords>div,.bmini,.npc,.bdt,.hsit,.dowcard,.givebtn) :is(b,small,p,h3,.txt,.sub,.hint,.count){color:inherit!important;text-shadow:none}
+body.tn #app :is(.q,.wofq){padding:20px 18px!important;margin:12px 0 18px!important;border-radius:12px!important;text-align:center;font-family:"Grenze","Figtree",serif!important}
+body.tn #app .wofq :is(.tagl,.spk){margin-bottom:10px}
+body.tn #app .dare{border-radius:12px!important}
+body.tn #app.enter :is(.q,.dare,.wofq,.vcard.big){animation:tnleg .5s cubic-bezier(.2,1.1,.4,1) both!important}
+@keyframes tnleg{from{opacity:0;transform:translateY(-60px) rotate(-5deg) scale(1.12)}}
+body.tn #app :is(.qopts button,.numgrid button,.pbtn,.vrij,.hgift,.btn.ghost,.vbtn):active{transform:translateY(3px) scale(.985)}
+body.tn #app :is(.vrij.sel,.hgift.sel,.qopts .sel,.pbtn.sel){box-shadow:0 0 0 3px #ffd98a,0 0 26px rgba(255,214,140,.6),6px 13px 20px rgba(12,5,2,.42)!important}
+body.tn #app .bars i{box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+
+/* ---------- knoppen: leer met een naad ---------- */
+body.tn #app :where(.bigopt,.tile,.two .btn,.yn button,.dowbtn,.bigword){--v:#b91e38;--d:#560c1a}
+body.tn #app :is(.btn.cream,.btn.red){--v:#b91e38;--d:#560c1a}
+body.tn #app :is(.o-org,.k1){--v:#b0761d;--d:#5a390a}
+body.tn #app :is(.o-blue,.k2,.dowbtn.waar,.yn .nee){--v:#3767d2;--d:#12265c}
+body.tn #app :is(.o-green,.k3,.btn.green,.yn .ja){--v:#5f9130;--d:#294511}
+body.tn #app :is(.bigopt,.tile,.yn button,.dowbtn,.bigword,.btn.green,.btn.red,.btn.cream){position:relative;color:#fff!important;border:0!important;border-radius:14px!important;background:url(../img/bus/leer.webp?v=1) center/260px,var(--v)!important;background-blend-mode:multiply!important;box-shadow:inset 0 1px 0 rgba(255,250,240,.35),inset 0 -2px 3px rgba(10,4,1,.5),0 5px 0 var(--d),2px 9px 6px rgba(12,5,2,.55),8px 20px 22px rgba(12,5,2,.45)!important;text-shadow:0 2px 3px rgba(0,0,0,.45);transition:transform .12s}
+body.tn #app :is(.bigopt,.tile,.yn button,.dowbtn):after{content:"";position:absolute;inset:5px;border-radius:10px;border:1.5px dashed rgba(255,246,230,.45);pointer-events:none}
+body.tn #app :is(.bigopt,.tile,.yn button,.dowbtn,.btn.green,.btn.red,.btn.cream):active{transform:translateY(4px)}
+body.tn #app :is(.bigopt,.tile,.yn button,.dowbtn){font-family:"Grenze","Figtree",serif!important}
+body.tn #app .btn[disabled]{filter:grayscale(.5) brightness(.8)}
+
+/* ---------- lintje bij de uitslag, met een klap erop ---------- */
+body.tn #app .verdict{position:relative;width:max-content;max-width:94%;margin:12px auto 16px!important;padding:12px 38px 14px!important;border:0!important;border-radius:0!important;color:#fff!important;font-size:34px!important;text-shadow:0 2px 3px rgba(0,0,0,.45);background:url(../img/bus/linnen.webp?v=1) center/300px,#5f9130!important;background-blend-mode:multiply!important;clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%);animation:tnstempel .5s cubic-bezier(.2,1.5,.4,1) both!important}
+body.tn #app .verdict.f{background-color:#b91e38!important}
+@keyframes tnstempel{0%{opacity:0;transform:scale(2.6) rotate(-9deg)}100%{opacity:1;transform:rotate(-1.5deg)}}
+
+/* ---------- spanning voor de onthulling ---------- */
+body.tn #app .bstage{position:relative;padding:22px 10px 20px;isolation:isolate}
+body.tn #app .bstage:before{content:"";position:absolute;inset:-34px -20px;z-index:-1;background:radial-gradient(closest-side,rgba(16,8,5,.86),rgba(16,8,5,.6) 62%,transparent)}
+body.tn #app .bstage p{color:#efe2cc!important}
+body.tn #app .bbig{font:800 clamp(34px,10vw,46px)/1.02 "Grenze","Figtree",serif!important;color:#fff3dc!important;text-shadow:0 2px 0 #120805,0 0 24px rgba(255,214,140,.5)}
+body.tn #app .btimer{font:800 92px/1.05 "Grenze","Figtree",serif!important;color:#ffcf70!important;text-shadow:0 3px 0 #3a1c06,0 0 34px rgba(255,170,60,.65);animation:tnpols 1s ease-in-out infinite}
+@keyframes tnpols{0%{transform:scale(1.18)}30%,100%{transform:scale(1)}}
+
+/* ---------- dobbelstenen van been ---------- */
+body.tn #app :is(.vdie,.die):not(.sm),.tnkub span{background:radial-gradient(circle at 30% 24%,#fffdf5,#f3e6c8 46%,#d3b98a)!important;border:0!important;box-shadow:inset 2px 2px 3px rgba(255,255,255,.9),inset -4px -5px 9px rgba(120,78,28,.45),2px 4px 3px rgba(12,5,2,.6),8px 16px 18px rgba(12,5,2,.5)!important;opacity:1}
+body.tn #app .vworp{gap:26px}
+body.tn #app .vworp .vdie:first-child{rotate:-6deg}body.tn #app .vworp .vdie:last-child{rotate:5deg}
+body.tn #app :is(.vdie,.die) i.on,.tnkub i.on{background:radial-gradient(circle at 36% 30%,#5b4330,#170d06 70%)!important;box-shadow:inset 1px 2px 2px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.7)}
+body.tn #app .vdie.vals i.on{background:radial-gradient(circle at 36% 30%,#d04a4a,#6d0f1c 70%)!important}
+body.tn #app .vdie.sm{background:linear-gradient(145deg,#fffaf0,#dcc597)!important;border:0!important;box-shadow:1px 2px 3px rgba(12,5,2,.5)!important}
+body.tn #app .vtot{font-size:58px;color:#ffdf9a;text-shadow:0 3px 0 #2a1206,0 0 22px rgba(255,190,90,.5)}
+body.tnrol #app :is(.vworp .vdie,.vtot,.br .die){visibility:hidden}
+.tnworp{perspective:900px}
+.tnkub{position:absolute;transform-style:preserve-3d}
+.tnkub span{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:4px;padding:15%;border-radius:16%;box-shadow:inset 2px 2px 3px rgba(255,255,255,.9),inset -4px -5px 9px rgba(120,78,28,.45)!important}
+.tnkub i{border-radius:50%}
+.tnsch{position:absolute;border-radius:22%;background:#0a0401;filter:blur(9px)}
+body.tn #app .bg .gl{border-color:rgba(255,250,235,.85)!important;border-top-color:rgba(255,250,235,.25)!important;background:linear-gradient(100deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 32% 74%,rgba(255,255,255,.24));box-shadow:3px 8px 12px rgba(12,5,2,.6)}
+body.tn #app .bg b{color:#fff3dc!important;text-shadow:0 1px 3px #000}
+
+/* ---------- het rad: eikenhout met koperen spijkers ---------- */
+body.tn #app .wheelwrap:before{content:"";position:absolute;inset:-17px;border-radius:50%;background:radial-gradient(circle at 34% 26%,rgba(255,226,170,.5),transparent 46%),url(../img/bus/eiken.webp?v=1) center/380px,#a86f38;background-blend-mode:soft-light,luminosity,normal;box-shadow:inset 0 2px 2px rgba(255,236,200,.6),inset 0 -5px 8px rgba(20,8,2,.7),0 0 0 3px #d9a441,6px 20px 34px rgba(8,3,1,.75)}
+body.tn #app .wheel{border:0!important;box-shadow:0 0 0 3px #d9a441,inset 0 0 0 2px rgba(20,8,2,.5)!important}
+body.tn #app .wheel:before{content:"";position:absolute;inset:0;border-radius:50%;background:url(../img/bus/leer.webp?v=1) center/260px;mix-blend-mode:multiply;opacity:.75}
+body.tn #app .wheelwrap:after{content:"";position:absolute;inset:-14px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 20%,rgba(255,246,220,.4),transparent 38%)}
+body.tn #app .wheel b{font:800 clamp(24px,8vw,36px)/1 "Grenze",serif!important;color:#fff!important;text-shadow:0 2px 3px rgba(0,0,0,.65)}
+body.tn #app .pointer{top:-26px;border-left:15px solid transparent;border-right:15px solid transparent;border-top:36px solid #e9b850!important;filter:drop-shadow(2px 5px 3px rgba(0,0,0,.65))!important;transform-origin:50% 0;z-index:4}
+body.tn #app .hub{background:radial-gradient(circle at 34% 28%,#ffe6a6,#d09a36 52%,#7c5015)!important;box-shadow:0 0 0 3px #6d4511,3px 8px 12px rgba(0,0,0,.6);z-index:3}
+
+/* ---------- geheime kaart: gesleten speelkaart ---------- */
+body.tn #app .bcard .bface{border-radius:16px;border:0;box-shadow:inset 1px 1px 0 rgba(255,250,240,.45),var(--sch)!important}
+body.tn #app .bcard .bback{background:linear-gradient(transparent 62%,rgba(16,6,3,.72) 84%),url(../img/kaart/back.webp?v=1) center/100% 100%!important}
+body.tn #app .bcard .bback:before{content:none!important}
+body.tn #app .bcard .bback img{visibility:hidden}
+body.tn{overflow-x:clip}
+body.tn #app .bcard .bback small{position:absolute;left:10px;right:10px;bottom:20px;font-size:15px!important;color:#fff3dc!important;font-weight:700;text-shadow:0 1px 3px #000}
+body.tn #app .bcard .bfront{color:#2e2012!important;background:url(../img/bus/slijt-voor.webp?v=1) center/100% 100%,#f3e4c4!important}
+body.tn #app .bcard .bfront.gold{background:url(../img/bus/slijt-voor.webp?v=1) center/100% 100%,radial-gradient(circle at 50% 36%,#ffe9ad,#d8a43f)!important}
+body.tn #app .bcard .bfront :is(b,span,small,i){color:#2e2012!important}
+body.tn #app .bcard:not(.open){animation:tnzweef 4s ease-in-out infinite}
+@keyframes tnzweef{0%,100%{transform:rotate(-1.4deg) translateY(3px)}50%{transform:rotate(1.4deg) translateY(-5px)}}
+
+/* ---------- tik-race: lakzegel ---------- */
+body.tn #app .tapbtn{border:0!important;color:#ffe3d8!important;font:800 44px/1 "Grenze",serif!important;border-radius:47% 53% 50% 50%/52% 48% 53% 47%!important;text-shadow:0 2px 2px rgba(0,0,0,.6),0 -1px 0 rgba(255,255,255,.25);background:radial-gradient(circle at 34% 26%,rgba(255,220,200,.55),transparent 26%),radial-gradient(circle,transparent 55%,rgba(40,0,6,.5) 58%,transparent 63%),radial-gradient(circle at 40% 34%,#c3283d,#7d0f20 72%)!important;box-shadow:inset 0 -10px 18px rgba(40,0,6,.6),inset 0 6px 8px rgba(255,200,190,.35),6px 18px 26px rgba(8,3,1,.7)!important}
+body.tn #app .tapbtn.go{color:#fff!important;background:radial-gradient(circle at 34% 26%,rgba(255,255,230,.7),transparent 26%),radial-gradient(circle,transparent 55%,rgba(10,40,0,.4) 58%,transparent 63%),radial-gradient(circle at 40% 34%,#7dc043,#33691b 72%)!important;box-shadow:0 0 70px rgba(170,255,110,.65),6px 18px 26px rgba(8,3,1,.7)!important}
+
+/* ---------- de Schatkist en de Veiling: goud en een hamer ---------- */
+body.tn #app .kloot{position:relative;width:148px;height:148px;margin:8px auto 14px;display:grid;align-content:center;justify-items:center;border-radius:50%;background:radial-gradient(circle at 32% 24%,#fff3c0,#eebf52 38%,#a86f1b 82%);box-shadow:inset 0 0 0 7px rgba(120,72,10,.4),inset 0 0 0 9px rgba(255,240,180,.55),0 5px 0 #6d440c,8px 20px 26px rgba(8,3,1,.7)}
+body.tn #app .kloot :is(small,span,b){color:#4a2b05!important;text-shadow:0 1px 0 rgba(255,245,200,.7)!important}
+body.tn #app .kloot b{font-size:58px!important;line-height:.95}
+body.tn #app .ktile{border:0!important;color:#4a2b05!important;background:radial-gradient(circle at 32% 24%,#fff3c0,#eebf52 42%,#a86f1b)!important;box-shadow:inset 0 0 0 3px rgba(120,72,10,.3),0 4px 0 #6d440c,5px 12px 14px rgba(8,3,1,.6)!important;animation:tnval .5s cubic-bezier(.3,1.5,.5,1) both}
+body.tn #app .ktile.w{color:#fff!important;background:radial-gradient(circle at 32% 24%,#d7dce4,#7d8794 46%,#353c46)!important}
+body.tn #app .ktile b{color:inherit!important}
+@keyframes tnval{from{opacity:0;transform:translateY(-90px) rotate(50deg)}}
+body.tn #app :is(.kwho,.kguards){--txt:#fff3dc;color:#fff3dc!important;text-shadow:0 1px 4px #000}
+body.tn #app :is(.kwho,.hclaim) small{color:#ffd98a!important}
+.tnham{display:block;width:170px;margin:0 auto 4px;overflow:visible;filter:drop-shadow(5px 12px 9px rgba(8,3,1,.7))}
+.tnham .h{transform-origin:150px 62px;animation:tnham 1s cubic-bezier(.6,0,.9,.4) infinite}
+@keyframes tnham{0%,100%{transform:rotate(34deg)}55%{transform:rotate(-12deg)}70%{transform:rotate(-7deg)}}
+
+/* ---------- kroegbord aan kettingen, schilderijlijst om prenten ---------- */
+body.tn #app .kr-bord:not(.sm){margin-top:26px;overflow:visible;border:7px solid #5b371a;border-radius:12px;box-shadow:inset 0 0 0 2px #d9a441,0 0 0 2px #2a1507,7px 18px 24px rgba(8,3,1,.7);transform-origin:50% -30px;animation:tnzwaai 4.4s ease-in-out infinite alternate}
+@keyframes tnzwaai{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
+body.tn #app .kr-bord:not(.sm):before,body.tn #app .kr-bord:not(.sm):after{content:"";position:absolute;top:-33px;height:28px;width:6px;border-radius:3px;background:repeating-linear-gradient(#e9c67a 0 5px,#6d4a18 5px 8px)}
+body.tn #app .kr-bord:not(.sm):before{left:16%}body.tn #app .kr-bord:not(.sm):after{right:16%}
+body.tn #app .kr-bord:not(.sm) .kr-bg{opacity:.72;border-radius:5px}
+body.tn #app .kr-bord:not(.sm) span{text-shadow:0 2px 6px #000,0 0 14px #000}
+body.tn #app .kr-op{background:url(../img/bus/leer.webp?v=1) center/260px,#7d1626!important;background-blend-mode:multiply!important;box-shadow:0 5px 0 #3d0710,8px 20px 22px rgba(12,5,2,.5)}
+body.tn #app :is(.rtban,.hsimg,.hsframe,.hvid){border:9px solid #a8762a!important;border-radius:4px!important;outline:2px solid #3a2208;box-shadow:inset 0 0 14px rgba(40,18,2,.5),0 0 0 3px #e9c67a,9px 20px 26px rgba(8,3,1,.7)!important}
+body.tn #app :is(.rtvs,.duelkop,.dowturn){text-shadow:0 1px 4px #000}
+body.tn #app .rtvs span{color:#fff3dc!important}
+body.tn #app .ubg{filter:drop-shadow(8px 18px 16px rgba(8,3,1,.65))}
+body.tn-ub #app .ub{animation:tnboot 5s ease-in-out infinite}
+@keyframes tnboot{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
+body.tn #app .two{margin-bottom:16px}
+body.tn #app .vs,body.tn #app .duelkop b{font:800 34px/1 "Grenze",serif!important;color:#ffcf70!important;text-shadow:0 2px 0 #3a1c06,0 0 18px rgba(255,170,60,.6)}
+body.tn #app .bars .shape,body.tn #app .bars svg{color:#2e2012;fill:#2e2012}
+body.tn #app .bdpl .bdst{color:#6a5640!important}body.tn #app .bdtr u:not(.on){background:rgba(58,42,24,.2)}body.tn #app .bdpl{opacity:1}
+body.tn #app .bdev :is(b,small,p,.sub,.hint){color:inherit!important;text-shadow:none!important}
+body.tn #app .bdev .bigopt,body.tn #app .bdev .bigopt *{color:#fff!important}
+body.tn #app .vote{color:#fff!important;border-radius:12px;background:url(../img/bus/leer.webp?v=1) center/260px,#8f2a1c!important;background-blend-mode:multiply!important;box-shadow:0 4px 0 rgba(12,5,2,.6),6px 13px 20px rgba(12,5,2,.42)!important}
+body.tn #app .vote.nee{background-color:#2a4f9e!important}
+body.tn #app .vote>b{color:#fff3dc!important}
+.tn-rt .tndoek{filter:brightness(.6) saturate(1.1)!important}
+body.tn #app .splitlbl{text-shadow:0 1px 4px #000}
+body.tn #app .split{box-shadow:inset 0 0 0 2px rgba(58,42,24,.25),6px 13px 20px rgba(12,5,2,.42)!important}
+body.tn #app .hbox{animation:tnzweef 3s ease-in-out infinite;filter:drop-shadow(8px 16px 12px rgba(8,3,1,.6))}
+body.tn #app .vcard img{filter:drop-shadow(2px 4px 3px rgba(12,5,2,.45))}
+@media (prefers-reduced-motion:reduce){#bzbg .tndoek,.tnfilm *,.tnham .h,body.tn #app :is(.kr-bord,.bcard,.ub,.btimer,.ktile,.verdict){animation:none!important}}
+/* uitslag van het Riddertoernooi, en de knoppen op het bord van Drinkopoly */
+body.tn #app .rtcol{color:#2e2012;background:#f0e4c8!important}
+body.tn #app .rtcol.win{border-color:#c99a3b;background:#f7e7b4!important}
+body.tn #app .rtcol :is(b,.rtsc){color:#2e2012!important;text-shadow:none!important}
+body.tn #app .rtcol :is(small,li){color:#5c4a35!important}
+body.tn #app .rtcol li.ok{color:#2f6a2a!important}
+body.tn #app :is(.bdhere,.bdhere b,.bdzm,.bdzm svg){color:#2e2012!important;text-shadow:none!important}
+body.tn #app .rtleft span{color:#2e2012;text-shadow:none!important}
+body.tn #app .btn:not(.cream,.gold,.green,.red,[class*="o-"]){color:#2e2012!important;text-shadow:none!important}
+body.tn #app .kb>.btn,body.tn #app .kb .btn:not(.cream,.green,.red){color:#2e2012!important}
+body.tn #app .bompass+p{margin-top:26px}
+#app .hofbar>.avk{display:inline-flex!important;flex:none;position:relative;margin:0 6px 0 4px}

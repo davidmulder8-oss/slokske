@@ -1,0 +1,114 @@
+/* ================= spelkaarten: de banners van de gebruiker ================= */
+.sblist{gap:22px!important}
+.sbcard>img{filter:drop-shadow(0 6px 8px rgba(40,22,8,.45))!important}
+.sbcard:active>img{filter:drop-shadow(0 2px 3px rgba(40,22,8,.4))!important}
+.sbcard.locked>img{filter:saturate(.7) drop-shadow(0 6px 8px rgba(40,22,8,.45))!important}
+.sbcard.on>img{filter:drop-shadow(0 0 8px rgba(79,122,53,.9)) drop-shadow(0 6px 8px rgba(40,22,8,.4))!important}
+.sbcard.istop>img{filter:drop-shadow(0 0 10px rgba(224,172,69,.95)) drop-shadow(0 6px 8px rgba(40,22,8,.4))!important}
+.sbcard .sbslot{top:-14px!important;right:auto!important;left:-2px}
+
+/* ================= thuisscherm: de scherpe rol op hout, zonder waas; knoppen in het eigen rood en creme ================= */
+.snel button{background:var(--card)!important;border:1.5px solid rgba(74,50,24,.35)!important;box-shadow:0 4px 12px rgba(40,22,8,.35)!important;border-radius:16px!important}
+
+/* snelknoppen naar de spellen */
+.snel{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 0}
+.snel button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:64px;padding:8px 4px;color:var(--txt);font:700 13px/1 "Figtree",system-ui,sans-serif;cursor:pointer}
+.snel button svg.ic{width:22px!important;height:22px!important;color:var(--wine)}
+.snel button:active{transform:scale(.97)}
+.snel button:focus-visible{outline:3px solid #e2b04f;outline-offset:2px}
+
+/* eigen plaatje onder elk spel: navy emaille met holle hoeken, gouden rand en ruitjes */
+.sbplate{left:auto!important;right:18px;bottom:-21px!important;box-sizing:border-box;height:28px!important;padding:0 9px!important;border:10px solid transparent!important;border-radius:0!important;border-image:url(../img/hertogen/plaatje-navy.svg?v=1) 30 fill/10px stretch!important;background:none!important;color:#f8ebcb!important;font:700 13px/1 "Figtree",system-ui,sans-serif;filter:drop-shadow(0 3px 4px rgba(20,12,4,.5))}
+.sbcard.on .sbplate{border-image-source:url(../img/hertogen/plaatje-groen.svg?v=1)!important}
+.sbplate:before,.sbplate:after{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;background:linear-gradient(135deg,#ffe3a0,#b9832c);box-shadow:0 0 0 1px #1a1208;transform:rotate(45deg)}
+.sbplate:before{left:-13.5px}
+.sbplate:after{right:-13.5px}
+.sbplate>i{width:4px!important;height:4px!important;background:#e2b04f!important;transform:rotate(45deg);margin:0 6px!important}
+.sbplate svg,.sbplate .ic{color:#e9bd5c!important}
+.sblist{gap:32px!important}
+
+/* ================= uitklapvak onder een spel ================= */
+.sbcard{scroll-margin-top:14px}
+.gpan{margin:-4px 0 6px;padding:14px;border-radius:16px;background:var(--card);color:var(--txt);border:1.5px solid rgba(74,50,24,.35);box-shadow:0 6px 16px rgba(40,22,8,.4);text-align:left;animation:gpin .28s ease-out both}
+@keyframes gpin{from{opacity:0;transform:translateY(-10px)}}
+.gpan .tut{margin:0}
+.gpan .tstage{height:204px;border-radius:12px}
+.gpcap{display:grid;margin-top:10px;text-align:center}
+.gpcap b{grid-area:1/1;opacity:0;transition:opacity .25s;font:700 24px/1.1 "Grenze Gotisch","Grenze",serif!important;color:var(--txt)}
+.gpcap b.on{opacity:1}
+.gpdots{display:flex;justify-content:center;gap:6px;margin:8px 0 2px}
+.gpdots i{width:7px;height:7px;border-radius:50%;background:rgba(74,50,24,.25)}
+.gpdots i.on{background:var(--wine)}
+.gpd{margin:10px 0 0;font-size:15px;line-height:1.45;font-weight:600}
+.gpk{margin:10px 0 14px;padding:0;list-style:none;counter-reset:g;display:grid;gap:7px}
+.gpk li{counter-increment:g;display:grid;grid-template-columns:24px 1fr;gap:9px;align-items:center;font-size:14.5px;line-height:1.35;color:#5b4128}
+.gpk li:before{content:counter(g);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#1b2a54;color:#f8ebcb;font:700 13px/1 "Figtree",sans-serif}
+#app .vhvak .btn,#app .gpan .btn.gpspeel{width:100%;margin:0!important;min-height:54px;background:linear-gradient(160deg,#9a2434,#7a1826)!important;color:#fff4d6!important;font-size:18px!important}
+.gpmeer{display:block;margin:10px auto 0;min-height:36px}
+
+/* ================= eindscherm: koning, avond en verhaal ================= */
+.kvak{position:relative;margin-top:8px;padding:14px 14px 16px;border-radius:20px;text-align:center;background:var(--card);border:1.5px solid rgba(74,50,24,.35);box-shadow:0 8px 22px rgba(40,22,8,.3)}
+.zfoto{position:relative;width:min(100%,340px);aspect-ratio:1;margin:0 auto;border-radius:14px;overflow:hidden;background:#2a1a0e;box-shadow:0 0 0 3px #2a1a0e,0 0 0 6px #e2b04f,0 0 0 8px #2a1a0e}
+.zfoto img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(3.4);transform-origin:50% 38.700%}
+.zfoto.anim img{animation:zfoto 2.6s .5s cubic-bezier(.7,0,.2,1) both!important}
+@keyframes zfoto{from{transform:scale(1)}}
+.zfoto.leeg{display:grid;place-items:center;background:var(--c)}
+.zfoto.leeg i{font:800 min(56vw,220px)/1 "Figtree",sans-serif;font-style:normal;color:#fff4d6}
+.kvlint{position:relative;z-index:1;width:min(100%,360px);margin:-34px auto 0;padding:10px 34px 12px;color:#fff3dc;background:linear-gradient(180deg,#a8352c,#7c211c);clip-path:polygon(0 0,100% 0,calc(100% - 16px) 50%,100% 100%,0 100%,16px 50%)}
+.kvlint small{display:block;font:700 13px/1.2 "Figtree",sans-serif;color:#f3d9b6}
+.kvlint b{display:block;font:700 40px/1.05 "Grenze Gotisch","Grenze",serif!important;color:#fff3dc!important;overflow-wrap:anywhere}
+.kvsub{margin:12px 0 0;font-size:16px;font-weight:700;color:var(--txt)}
+.nacht,.vhvak{margin-top:16px;padding:16px 14px;border-radius:20px;background:var(--card);color:var(--txt);border:1.5px solid rgba(74,50,24,.35);box-shadow:0 8px 22px rgba(40,22,8,.25)}
+.nacht h3,.vhvak h3{margin:0 0 12px!important;font:700 28px/1.05 "Grenze Gotisch","Grenze",serif!important;color:var(--txt)!important}
+.nvak{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nvak>div{display:grid;justify-items:start;gap:3px;padding:12px;border-radius:14px;background:#1b2a54;color:#f8ebcb;box-shadow:inset 0 0 0 1.5px #e2b04f}
+.nvak span{color:#e9bd5c}
+.nvak svg.ic{width:20px!important;height:20px!important}
+.nvak b{font:700 27px/1.05 "Grenze Gotisch","Grenze",serif!important;color:#fff3dc!important}
+.nvak small{font-size:13px;font-weight:600;color:#dccfae}
+.nregel{display:flex;gap:9px;align-items:center;margin:12px 0 0;font-size:15px;line-height:1.35}
+.nregel svg.ic{flex:none;width:20px!important;height:20px!important;color:var(--wine)}
+.nspel{margin:14px 0 0;padding:0;list-style:none;counter-reset:n}
+.nspel li{counter-increment:n;display:grid;grid-template-columns:26px 1fr;column-gap:6px;padding:9px 0;border-top:1px solid rgba(74,50,24,.2)}
+.nspel li:before{content:counter(n);grid-row:span 2;font:700 20px/1.1 "Grenze Gotisch","Grenze",serif;color:var(--wine)}
+.nspel b{font-size:16px}
+.nspel span{font-size:13.5px;color:#5b4128}
+.nnoot{margin:8px 0 0;font-size:12.5px;color:#5b4128}
+.vhvak{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center}
+.vhvak h3{font-size:24px!important;margin-bottom:6px!important}
+.vhvak p{margin:0 0 12px;font-size:14.5px;line-height:1.4}
+.vhvak .btn{width:100%;margin:0!important}
+.vhvak .alink{display:block;margin:8px auto 0;min-height:36px}
+.vhbeeld{aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#dbc495;box-shadow:0 4px 12px rgba(40,22,8,.4)}
+.vhbeeld img{display:block;width:100%;height:100%;object-fit:cover}
+.vhbeeld img[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.gpan,.zfoto.anim img{animation:none!important}}
+.gpan[data-k="bus"] .st[data-i="1"]>*{zoom:.64}
+.gpan[data-k="bus"] .st[data-i="2"]>*{zoom:.84}
+
+/* ================= thuisscherm: gewone achtergrond en stijl van de app, plus deze extra's ================= */
+.hhead>b,.wlbar>b{line-height:1!important}
+.thuis>.hhead{padding:calc(8px + env(safe-area-inset-top)) 0 12px}
+.thuis>.hhead>img{width:50px!important}
+.thuis>.hhead>b{font-size:36px!important}
+.thuis>.hhead .musbtn,.thuis>.hhead .avpick .av{width:44px!important;height:44px!important}
+.thuis .avpick i.av{background:var(--wine)!important;color:#fff4d6!important}
+.snel button{background:var(--card);border:1.5px solid rgba(74,50,24,.35);border-radius:16px}
+.thuis .sbcat{scroll-margin-top:16px}
+.voet{margin:28px 0 0;padding:16px 14px;text-align:center}
+.voet-merk{display:flex;align-items:center;justify-content:center;gap:10px}
+.voet-merk img{width:44px;height:auto}.voet-merk b{font:700 32px/1 "Grenze Gotisch","Grenze",serif;color:var(--txt)}
+
+/* ================= winterspecial: schilderij van Hendrick Avercamp (Rijksmuseum, publiek domein) ================= */
+.wint{position:relative;overflow:hidden;isolation:isolate;margin:22px 7px 14px;padding:0 10px 36px;border:0;border-radius:18px;background:#4d4436 url(../img/winter-avercamp.webp?v=2) center top/100% auto no-repeat;box-shadow:0 0 0 2px #3a2a18,0 0 0 5px #c4973f,0 0 0 7px #3a2a18,0 10px 22px rgba(40,22,8,.35)}
+.wint-h{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;aspect-ratio:321/262;margin:0;padding:20px 6px 0;text-align:center}
+.wint-h b{margin:0;font:700 40px/1 "Grenze Gotisch",Grenze,serif!important;color:#2a1a0e!important}
+.wint-h small{max-width:270px;font:600 15px/1.35 Figtree,sans-serif;color:#3b2a18;text-wrap:balance}
+.wint .sbcard{margin-bottom:0!important}
+.wint .sbcard:before{content:"";position:absolute;inset:-6px -12px -46px;z-index:-1;background:linear-gradient(rgba(42,26,14,0),rgba(42,26,14,.45) 60%);pointer-events:none}
+.wint .gpan{margin-top:34px}
+.wint-s{position:absolute;inset:-220px 0 0;z-index:-1}
+.thuis .sblist+.hlink{margin-top:40px}
+.wint:before{content:"";position:absolute;left:0;right:0;top:0;aspect-ratio:960/1157;z-index:-1;background:linear-gradient(rgba(77,68,54,0) 72%,#4d4436);pointer-events:none}
+.nregel svg{flex:none;width:20px;height:20px;color:var(--wine)}
+.thuis .how+.hlink{margin-top:14px}
